@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('posts');
+const birthdayPosts = allPosts
+  .filter(post => post.data.category === 'birthdays')
+  .sort((a, b) => new Date(b.data.date || '2024-01-01').getTime() - new Date(a.data.date || '2024-01-01').getTime())
+  .map(post => ({
+    title: post.data.title,
+    description: post.data.description,
+    href: post.data.url,
+    image: post.data.image,
+    date: post.data.date
+  }));
+---
+
+<BaseLayout 
+  title="Birthday Party Ideas - Best Family Party" 
+  description="Create magical birthday celebrations with our creative party themes, decoration ideas, and activities for kids and adults of all ages."
+>
+  <Header />
+  
+  <main class="pt-8">
+    <!-- Hero Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-purple-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h1 class="font-heading text-4xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight">
+              Birthday Celebrations
+            </h1>
+            <p class="text-xl text-gray-600 leading-relaxed mb-8">
+              Make every birthday special with creative themes, fun activities, and memorable decorations that will bring joy to celebrants of all ages.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a 
+                href="#birthday-ideas"
+                class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl text-center"
+              >
+                Browse Ideas
+              </a>
+              <a 
+                href="/contact"
+                class="border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-full font-semibold hover:border-blue-300 hover:text-blue-600 transform hover:scale-105 transition-all duration-200 text-center"
+              >
+                Get Planning Help
+              </a>
+            </div>
+          </div>
+          <div class="relative">
+            <img 
+              src="https://images.pexels.com/photos/1729797/pexels-photo-1729797.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+              alt="Fun birthday party celebration"
+              class="rounded-2xl shadow-xl w-full"
+            />
+            <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full opacity-20"></div>
+            <div class="absolute -top-6 -left-6 w-16 h-16 bg-gradient-to-br from-purple-400 to-blue-400 rounded-full opacity-20"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Birthday Ideas Section -->
+    <section id="birthday-ideas" class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Birthday Party Ideas
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            From first birthdays to milestone celebrations, discover themes and ideas that make every birthday unforgettable.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {birthdayPosts.map((post) => (
+            <BlogCard {...post} />
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>

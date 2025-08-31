@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout 
+  title="About - Best Family Party" 
+  description="Learn about Best Family Party's mission to inspire families to create magical celebrations and unforgettable memories together."
+>
+  <Header />
+  
+  <main class="pt-8">
+    <!-- Hero Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-pink-50 to-purple-50">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="font-heading text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+          About Best Family Party
+        </h1>
+        <p class="text-xl text-gray-600 leading-relaxed">
+          We believe that every family celebration deserves to be extraordinary.
+        </p>
+      </div>
+    </section>
+    
+    <!-- Mission Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-800 mb-6">
+              Our Mission
+            </h2>
+            <div class="space-y-6 text-gray-600 leading-relaxed">
+              <p class="text-lg">
+                At Best Family Party, we're passionate about helping families create magical moments that will be treasured for generations. We understand that celebrations are more than just parties – they're opportunities to strengthen bonds, create memories, and show love.
+              </p>
+              <p>
+                Our mission is to inspire and guide families in organizing memorable celebrations, from intimate family dinners to grand wedding festivities. We provide creative ideas, practical tips, and heartfelt inspiration to make every gathering special.
+              </p>
+              <p>
+                Whether you're planning a gender reveal party, a milestone birthday, an anniversary celebration, or a wedding, we're here to help you create moments that matter.
+              </p>
+            </div>
+          </div>
+          <div class="relative">
+            <img 
+              src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+              alt="Family celebration"
+              class="rounded-2xl shadow-lg w-full"
+            />
+            <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full opacity-20"></div>
+            <div class="absolute -top-6 -left-6 w-16 h-16 bg-gradient-to-br from-blue-400 to-pink-400 rounded-full opacity-20"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Values Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-pink-50 to-purple-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            What We Believe
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Our values guide everything we do and every idea we share.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center p-6 bg-white rounded-2xl shadow-md">
+            <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-semibold text-gray-800 mb-2">Love & Connection</h3>
+            <p class="text-gray-600">Every celebration should strengthen family bonds and create lasting connections.</p>
+          </div>
+          
+          <div class="text-center p-6 bg-white rounded-2xl shadow-md">
+            <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-pink-400 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-semibold text-gray-800 mb-2">Creativity & Joy</h3>
+            <p class="text-gray-600">We believe in sparking creativity and bringing joy to every family gathering.</p>
+          </div>
+          
+          <div class="text-center p-6 bg-white rounded-2xl shadow-md">
+            <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-pink-400 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-semibold text-gray-800 mb-2">Memorable Moments</h3>
+            <p class="text-gray-600">Every detail matters when creating memories that will last a lifetime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('posts');
+const weddingPosts = allPosts
+  .filter(post => post.data.category === 'weddings')
+  .sort((a, b) => new Date(b.data.date || '2024-01-01').getTime() - new Date(a.data.date || '2024-01-01').getTime())
+  .map(post => ({
+    title: post.data.title,
+    description: post.data.description,
+    href: post.data.url,
+    image: post.data.image,
+    date: post.data.date
+  }));
+---
+
+<BaseLayout 
+  title="Wedding Ideas - Best Family Party" 
+  description="Discover beautiful wedding celebration ideas, decoration inspiration, and planning tips to create the perfect wedding day for you and your loved ones."
+>
+  <Header />
+  
+  <main class="pt-8">
+    <!-- Hero Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-pink-50 to-rose-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h1 class="font-heading text-4xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight">
+              Wedding Celebrations
+            </h1>
+            <p class="text-xl text-gray-600 leading-relaxed mb-8">
+              Create the wedding of your dreams with our carefully curated ideas for invitations, decorations, themes, and memorable moments that will make your special day absolutely perfect.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a 
+                href="#wedding-ideas"
+                class="bg-gradient-to-r from-pink-500 to-rose-600 text-white px-6 py-3 rounded-full font-semibold hover:from-pink-600 hover:to-rose-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl text-center"
+              >
+                Browse Ideas
+              </a>
+              <a 
+                href="/contact"
+                class="border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-full font-semibold hover:border-pink-300 hover:text-pink-600 transform hover:scale-105 transition-all duration-200 text-center"
+              >
+                Get Planning Help
+              </a>
+            </div>
+          </div>
+          <div class="relative">
+            <img 
+              src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+              alt="Beautiful wedding celebration"
+              class="rounded-2xl shadow-xl w-full"
+            />
+            <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-gradient-to-br from-pink-400 to-rose-500 rounded-full opacity-20"></div>
+            <div class="absolute -top-6 -left-6 w-16 h-16 bg-gradient-to-br from-rose-400 to-pink-400 rounded-full opacity-20"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Wedding Ideas Section -->
+    <section id="wedding-ideas" class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="font-heading text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Wedding Planning Ideas
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            From intimate ceremonies to grand celebrations, find inspiration for every aspect of your wedding day.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {weddingPosts.map((post) => (
+            <BlogCard {...post} />
+          ))}
+        </div>
+        
+        {weddingPosts.length === 0 && (
+          <div class="text-center py-12">
+            <p class="text-gray-500 text-lg">More wedding ideas coming soon!</p>
+          </div>
+        )}
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>

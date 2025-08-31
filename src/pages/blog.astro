@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('posts');
+const sortedPosts = allPosts.sort((a, b) => 
+  new Date(b.data.date || '2024-01-01').getTime() - 
+  new Date(a.data.date || '2024-01-01').getTime()
+);
+---
+
+<BaseLayout 
+  title="Blog - Best Family Party" 
+  description="Discover the latest party planning tips, celebration ideas, and family event inspiration. From weddings to birthdays, find everything you need for magical gatherings."
+>
+  <Header />
+  
+  <main class="pt-8">
+    <!-- Hero Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-pink-50 to-purple-50">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="font-heading text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+          Party Planning Blog
+        </h1>
+        <p class="text-xl text-gray-600 leading-relaxed">
+          Discover inspiring ideas, practical tips, and creative solutions for unforgettable family celebrations.
+        </p>
+      </div>
+    </section>
+    
+    <!-- Featured Categories -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="font-heading text-2xl font-bold text-gray-800 mb-4">Browse by Category</h2>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="/categories/weddings" class="bg-pink-100 text-pink-700 px-6 py-3 rounded-full font-semibold hover:bg-pink-200 transition-colors duration-200">Weddings</a>
+          <a href="/categories/birthdays" class="bg-blue-100 text-blue-700 px-6 py-3 rounded-full font-semibold hover:bg-blue-200 transition-colors duration-200">Birthdays</a>
+          <a href="/categories/gender-reveal" class="bg-yellow-100 text-yellow-700 px-6 py-3 rounded-full font-semibold hover:bg-yellow-200 transition-colors duration-200">Gender Reveals</a>
+          <a href="/categories/anniversaries" class="bg-purple-100 text-purple-700 px-6 py-3 rounded-full font-semibold hover:bg-purple-200 transition-colors duration-200">Anniversaries</a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Blog Posts Grid -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-pink-50 to-purple-50">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {sortedPosts.map((post) => (
+            <BlogCard 
+              title={post.data.title}
+              description={post.data.description}
+              href={post.data.url}
+              image={post.data.image}
+              date={post.data.date}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>
